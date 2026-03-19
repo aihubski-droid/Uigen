@@ -1,6 +1,8 @@
-# UIGen - CLAUDE.md
+# CLAUDE.md
 
-AI-powered React component generator with live preview.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+UIGen is an AI-powered React component generator with live preview.
 
 ## Tech Stack
 
@@ -8,7 +10,7 @@ AI-powered React component generator with live preview.
 - **Styling**: Tailwind CSS v4
 - **Database**: SQLite via Prisma (`prisma/schema.prisma`, generated client at `src/generated/prisma`)
 - **AI**: Anthropic Claude via `@ai-sdk/anthropic` + Vercel AI SDK
-- **Testing**: Vitest + jsdom + Testing Library
+- **Testing**: Vitest + jsdom + Testing Library (config: `vitest.config.mts`)
 - **UI Components**: Radix UI primitives in `src/components/ui/`
 
 ## Commands
@@ -16,7 +18,9 @@ AI-powered React component generator with live preview.
 ```bash
 npm run dev          # Start dev server (turbopack + node-compat shim)
 npm run build        # Production build
-npm test             # Run vitest tests
+npm run lint         # Run ESLint
+npm test             # Run all vitest tests
+npx vitest run src/path/to/file.test.ts  # Run a single test file
 npm run setup        # Install deps + prisma generate + migrate
 npm run db:reset     # Reset database (destructive)
 ```

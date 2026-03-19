@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useId } from "react";
 import {
   ResizableHandle,
   ResizablePanel,
@@ -32,14 +32,17 @@ interface MainContentProps {
 
 export function MainContent({ user, project }: MainContentProps) {
   const [activeView, setActiveView] = useState<"preview" | "code">("preview");
+  const mainGroupId = useId();
+  const codeGroupId = useId();
+  const tabsId = useId();
 
   return (
     <FileSystemProvider initialData={project?.data}>
       <ChatProvider projectId={project?.id} initialMessages={project?.messages}>
         <div className="h-screen w-screen overflow-hidden bg-neutral-50">
-          <ResizablePanelGroup direction="horizontal" className="h-full">
+          <ResizablePanelGroup direction="horizontal" className="h-full" data-panel-group-id={mainGroupId}>
             {/* Left Panel - Chat */}
-            <ResizablePanel defaultSize={35} minSize={25} maxSize={50}>
+            <ResizablePanel defaultSize={35} minSize={25} maxSize={50} data-panel-id={`${mainGroupId}-panel1`}>
               <div className="h-full flex flex-col bg-white">
                 {/* Chat Header */}
                 <div className="h-14 flex items-center px-6 border-b border-neutral-200/60">
@@ -53,10 +56,10 @@ export function MainContent({ user, project }: MainContentProps) {
               </div>
             </ResizablePanel>
 
-            <ResizableHandle className="w-[1px] bg-neutral-200 hover:bg-neutral-300 transition-colors" />
+            <ResizableHandle className="w-[1px] bg-neutral-200 hover:bg-neutral-300 transition-colors" data-panel-resize-handle-id={`${mainGroupId}-handle1`} />
 
             {/* Right Panel - Preview/Code */}
-            <ResizablePanel defaultSize={65}>
+            <ResizablePanel defaultSize={65} data-panel-id={`${mainGroupId}-panel2`}>
               <div className="h-full flex flex-col bg-white">
                 {/* Top Bar */}
                 <div className="h-14 border-b border-neutral-200/60 px-6 flex items-center justify-between bg-neutral-50/50">
@@ -67,8 +70,8 @@ export function MainContent({ user, project }: MainContentProps) {
                     }
                   >
                     <TabsList className="bg-white/60 border border-neutral-200/60 p-0.5 h-9 shadow-sm">
-                      <TabsTrigger value="preview" className="data-[state=active]:bg-white data-[state=active]:text-neutral-900 data-[state=active]:shadow-sm text-neutral-600 px-4 py-1.5 text-sm font-medium transition-all">Preview</TabsTrigger>
-                      <TabsTrigger value="code" className="data-[state=active]:bg-white data-[state=active]:text-neutral-900 data-[state=active]:shadow-sm text-neutral-600 px-4 py-1.5 text-sm font-medium transition-all">Code</TabsTrigger>
+                      <TabsTrigger value="preview" id={`${tabsId}-trigger-preview`} className="data-[state=active]:bg-white data-[state=active]:text-neutral-900 data-[state=active]:shadow-sm text-neutral-600 px-4 py-1.5 text-sm font-medium transition-all">Preview</TabsTrigger>
+                      <TabsTrigger value="code" id={`${tabsId}-trigger-code`} className="data-[state=active]:bg-white data-[state=active]:text-neutral-900 data-[state=active]:shadow-sm text-neutral-600 px-4 py-1.5 text-sm font-medium transition-all">Code</TabsTrigger>
                     </TabsList>
                   </Tabs>
                   <HeaderActions user={user} projectId={project?.id} />
@@ -84,22 +87,24 @@ export function MainContent({ user, project }: MainContentProps) {
                     <ResizablePanelGroup
                       direction="horizontal"
                       className="h-full"
+                      data-panel-group-id={codeGroupId}
                     >
                       {/* File Tree */}
                       <ResizablePanel
                         defaultSize={30}
                         minSize={20}
                         maxSize={50}
+                        data-panel-id={`${codeGroupId}-panel1`}
                       >
                         <div className="h-full bg-neutral-50 border-r border-neutral-200">
                           <FileTree />
                         </div>
                       </ResizablePanel>
 
-                      <ResizableHandle className="w-[1px] bg-neutral-200 hover:bg-neutral-300 transition-colors" />
+                      <ResizableHandle className="w-[1px] bg-neutral-200 hover:bg-neutral-300 transition-colors" data-panel-resize-handle-id={`${codeGroupId}-handle1`} />
 
                       {/* Code Editor */}
-                      <ResizablePanel defaultSize={70}>
+                      <ResizablePanel defaultSize={70} data-panel-id={`${codeGroupId}-panel2`}>
                         <div className="h-full bg-white">
                           <CodeEditor />
                         </div>

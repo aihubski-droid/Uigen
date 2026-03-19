@@ -24,7 +24,8 @@ interface ToolCallBadgeProps {
   toolInvocation: ToolInvocation;
 }
 
-function getFileName(path: string): string {
+function getFileName(path: string | undefined): string {
+  if (!path) return "";
   return path.split("/").filter(Boolean).pop() || path;
 }
 
